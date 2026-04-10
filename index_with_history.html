@@ -1,0 +1,2419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Make a Payment - Multi Step</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #efefef;
+      color: #222;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid #dcdcdc;
+    }
+    .topbar-inner,
+    .hero-inner,
+    .footer-inner {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+    .topbar-inner {
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-box {
+      width: 44px;
+      height: 44px;
+      background: #84bf41;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .irs {
+      font-size: 28px;
+      font-weight: 600;
+      color: #565656;
+      letter-spacing: -0.5px;
+    }
+
+    .irs-mark {
+      height: 40px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 13px;
+      color: #25237c;
+      font-weight: 600;
+    }
+    .contact-btn,
+    .next-btn {
+      background: #ef4b4f;
+      color: white;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .contact-btn {
+      padding: 10px 14px;
+    }
+
+    .hero {
+      background: #23237c;
+      color: white;
+      padding: 42px 0;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 52px;
+      font-weight: 300;
+      letter-spacing: -1px;
+    }
+
+    .main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 16px 20px;
+    }
+
+    .steps {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-bottom: 24px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+    .step-wrap {
+      display: flex;
+      align-items: center;
+      flex: 0 0 auto;
+    }
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .step-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #8c8c8c;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .step.active .step-circle {
+      background: #23237c;
+    }
+    .step-text {
+      font-size: 17px;
+      line-height: 1.1;
+      color: #696969;
+      min-width: 108px;
+    }
+    .step-text strong {
+      display: block;
+      color: #555;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .step-text em {
+      font-style: italic;
+      font-size: 15px;
+      color: #6e6e6e;
+      font-weight: 400;
+    }
+    .step.active .step-text strong,
+    .step.active .step-text em {
+      color: #111;
+    }
+    .step-line {
+      width: 32px;
+      height: 7px;
+      border-radius: 8px;
+      background: #d0d0d0;
+      margin: 0 10px;
+    }
+
+    .content {
+      max-width: 700px;
+      margin-left: 76px;
+    }
+    .section-title {
+      margin: 6px 0 28px;
+      font-size: 24px;
+      font-weight: 400;
+      color: #111;
+    }
+    .lead p {
+      margin: 0 0 24px;
+      font-size: 16px;
+      line-height: 1.35;
+      color: #222;
+    }
+    .lead .bold-note {
+      font-weight: 700;
+    }
+
+    .warning-box {
+      margin-top: 8px;
+      border: 1px solid #e39233;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      min-height: 124px;
+    }
+    .warning-icon {
+      width: 65px;
+      background: #e18d32;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .warning-text {
+      padding: 28px 18px 18px 18px;
+      font-size: 16px;
+      line-height: 1.35;
+      color: #222;
+    }
+
+    .required {
+      margin: 18px 0 32px;
+      font-size: 15px;
+      font-style: italic;
+      color: #222;
+    }
+
+    .field {
+      margin-bottom: 40px;
+      max-width: 600px;
+    }
+    .field label {
+      display: block;
+      margin-bottom: 0;
+      padding: 4px 16px 0 16px;
+      font-size: 15px;
+      color: #5f6d7b;
+      font-weight: 400;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+    .field-wrap {
+      position: relative;
+    }
+    .field select,
+    .field input {
+      width: 100%;
+      height: 58px;
+      border: none;
+      border-bottom: 1px solid #8d8d8d;
+      background: #f2f2f2;
+      padding: 24px 44px 10px 16px;
+      font-size: 16px;
+      color: #111;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+    }
+    .field select:focus,
+    .field input:focus {
+      background: #fff;
+      box-shadow: 0 0 0 1px #23237c inset;
+    }
+    .field .arrow {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #666;
+      pointer-events: none;
+      font-size: 14px;
+    }
+
+    .input-with-dollar {
+      position: relative;
+    }
+    .input-with-dollar span {
+      position: absolute;
+      left: 16px;
+      bottom: 12px;
+      color: #111;
+      font-size: 18px;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .input-with-dollar input {
+      padding-left: 36px;
+    }
+
+    .security-note {
+      margin: 22px 0 28px;
+      font-size: 16px;
+      line-height: 1.35;
+      text-transform: uppercase;
+      color: #111;
+      font-weight: 400;
+      max-width: 760px;
+    }
+
+    .button-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 20px;
+      margin-bottom: 30px;
+      max-width: 770px;
+    }
+    .cancel-btn {
+      background: #fff;
+      border: 1px solid #d2d2d2;
+      color: #111;
+      border-radius: 4px;
+      padding: 11px 15px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .next-btn {
+      padding: 11px 18px;
+      font-size: 18px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+    }
+
+    .footer {
+      margin-top: 8px;
+      background: #23237c;
+      color: white;
+      padding: 18px 0 14px;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 72px;
+      flex-wrap: wrap;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+    .payment-icons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .payment-icons span {
+      background: rgba(255,255,255,0.95);
+      color: #23237c;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 2px;
+      min-width: 52px;
+      text-align: center;
+    }
+    .copyright {
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255,255,255,0.85);
+    }
+
+
+    .step.completed .step-circle {
+      background: #23237c;
+      color: #fff;
+      font-size: 18px;
+    }
+    .taxpayer-content {
+      max-width: 760px;
+    }
+    .taxpayer-copy p {
+      max-width: 760px;
+      margin-bottom: 12px;
+    }
+    .compact-warning {
+      max-width: 760px;
+      min-height: 70px;
+      border-radius: 8px;
+    }
+    .compact-warning .warning-icon {
+      width: 52px;
+      font-size: 30px;
+    }
+    .compact-warning .warning-text {
+      padding: 16px 14px;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .taxpayer-form .field,
+    .taxpayer-form .wide,
+    .taxpayer-form .zip-field {
+      max-width: none;
+      margin-bottom: 14px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      max-width: 760px;
+    }
+    .short-mix {
+      grid-template-columns: minmax(0, 1fr) 120px;
+      align-items: start;
+    }
+    
+.taxpayer-form input,
+.taxpayer-form select {
+  font-size: 15px !important;
+  color: #111 !important;
+  background: #ffffff !important;
+}
+
+.taxpayer-form .field label {
+  font-size: 12px !important;
+  color: #333 !important;
+}
+
+.taxpayer-form .helper {
+  font-size: 11px !important;
+  color: #333 !important;
+}
+
+.taxpayer-form .narrow input,
+    .taxpayer-form .narrow select,
+    .taxpayer-form .mini input,
+    .taxpayer-form .mini select,
+    .taxpayer-form .date-field input,
+    .taxpayer-form .phone-field input,
+    .taxpayer-form .state-field select,
+    .taxpayer-form .wide input,
+    .taxpayer-form .zip-field input {
+      height: 42px;
+      padding-top: 18px;
+      padding-bottom: 6px;
+      font-size: 13px;
+    }
+    .taxpayer-form .field label {
+      font-size: 10px;
+      padding-top: 3px;
+    }
+    .helper {
+      font-size: 10px;
+      color: #444;
+      margin-top: 4px;
+      margin-left: 8px;
+    }
+    .date-field {
+      width: 160px;
+    }
+    .phone-field {
+      width: 160px;
+    }
+    .calendar-wrap input {
+      padding-right: 34px;
+    }
+    .calendar-icon {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      font-size: 15px;
+      color: #666;
+      pointer-events: none;
+    }
+    .apartment-row {
+      max-width: 430px;
+      margin-left: auto;
+      margin-top: -56px;
+    }
+    .state-field {
+      width: 140px;
+    }
+    .zip-field {
+      width: 140px;
+      max-width: 140px;
+    }
+    .taxpayer-buttons {
+      max-width: 760px;
+      margin-top: 18px;
+    }
+    .step.completed .step-circle {
+      background: #23237c;
+      color: #fff;
+      font-size: 18px;
+    }
+    .taxpayer-content {
+      max-width: 760px;
+    }
+    .taxpayer-copy p {
+      max-width: 760px;
+      margin-bottom: 12px;
+    }
+    .compact-warning {
+      max-width: 760px;
+      min-height: 70px;
+      border-radius: 8px;
+    }
+    .compact-warning .warning-icon {
+      width: 52px;
+      font-size: 30px;
+    }
+    .compact-warning .warning-text {
+      padding: 16px 14px;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .taxpayer-form {
+      max-width: 760px;
+    }
+    .taxpayer-form .field {
+      margin-bottom: 18px;
+      max-width: none;
+    }
+    .taxpayer-form .field-wrap {
+      position: relative;
+    }
+    .taxpayer-form label {
+      font-size: 12px !important;
+      color: #5a5a5a !important;
+      padding: 10px 14px 0 14px !important;
+    }
+    .taxpayer-form input,
+    .taxpayer-form select {
+      width: 100%;
+      height: 82px;
+      border: none;
+      border-bottom: 1px solid #9a9a9a;
+      background: #f3f3f3 !important;
+      color: #111 !important;
+      padding: 38px 16px 12px 16px;
+      font-size: 16px !important;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+    }
+    .taxpayer-form input:focus,
+    .taxpayer-form select:focus {
+      background: #fff !important;
+      box-shadow: 0 0 0 1px #23237c inset;
+    }
+    .taxpayer-form .helper {
+      font-size: 11px !important;
+      color: #111 !important;
+      margin-top: 6px;
+      margin-left: 16px;
+      line-height: 1.25;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 18px 26px;
+      max-width: 760px;
+    }
+    .form-grid.two {
+      grid-template-columns: 1fr 1fr;
+    }
+    .name-grid {
+      grid-template-columns: minmax(0, 1fr) 210px;
+      align-items: start;
+    }
+    .short-row {
+      grid-template-columns: 1fr 1fr;
+      max-width: 470px;
+    }
+    .address-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(220px, 0.9fr);
+      align-items: start;
+    }
+
+    .small-box input {
+      width: 100%;
+    }
+    .compact-field input {
+      height: 78px;
+      padding-right: 42px;
+    }
+    .calendar-icon {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      font-size: 22px;
+      color: #6d6d6d;
+      pointer-events: none;
+    }
+    .state-select-box {
+      max-width: 250px;
+    }
+    .state-select-box .arrow {
+      right: 14px;
+      font-size: 18px;
+      color: #757575;
+    }
+    .zip-box {
+      max-width: 250px;
+    }
+    .email-box {
+      grid-column: 1 / 2;
+      max-width: 560px;
+    }
+    .taxpayer-buttons {
+      max-width: 760px;
+      margin-top: 8px;
+    }
+
+
+    .payment-content {
+      max-width: 760px;
+    }
+    .payment-options {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 6px 0 18px;
+      font-size: 14px;
+      color: #1f1f1f;
+    }
+    .pay-option,
+    .later-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+    .paypal {
+      color: #1d5fd0;
+      font-style: italic;
+      font-weight: 700;
+    }
+    .not-ready-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 8px 0 8px;
+    }
+    .payment-subcopy {
+      font-size: 14px;
+      margin-bottom: 14px;
+      color: #333;
+    }
+    .later-option {
+      margin-bottom: 18px;
+    }
+    .payment-copy p {
+      max-width: 760px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+    .payment-required {
+      margin-bottom: 14px;
+    }
+    .payment-form {
+      max-width: 760px;
+    }
+    .payment-grid {
+      display: grid;
+      gap: 18px;
+      max-width: 760px;
+    }
+    .two-col-pay {
+      grid-template-columns: 1fr 1fr;
+    }
+    .three-col-pay {
+      grid-template-columns: 1fr 1fr 120px;
+      align-items: end;
+      margin-top: 8px;
+    }
+    .payment-form .field {
+      margin-bottom: 14px;
+      max-width: none;
+    }
+    .payment-form label {
+      font-size: 11px !important;
+      color: #6b6b6b !important;
+      padding: 8px 12px 0 12px !important;
+    }
+    .payment-form input,
+    .payment-form select {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-bottom: 1px solid #9a9a9a;
+      background: #f3f3f3 !important;
+      color: #111 !important;
+      padding: 22px 14px 8px 14px;
+      font-size: 15px !important;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+    }
+    .payment-form input:focus,
+    .payment-form select:focus {
+      background: #fff !important;
+      box-shadow: 0 0 0 1px #23237c inset;
+    }
+    .cvc-wrap {
+      position: relative;
+    }
+    .cvc-help {
+      position: absolute;
+      right: -18px;
+      top: 60%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #1d2330;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .billing-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 10px 0 14px;
+    }
+    .billing-check {
+      background: #f3f3f3;
+      border-bottom: 1px solid #b1b1b1;
+      padding: 14px 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .city-state-row {
+      grid-template-columns: 1fr 220px;
+    }
+    .small-state {
+      max-width: 220px;
+    }
+    .zip-only {
+      max-width: 140px !important;
+    }
+    
+/* --- Step 2 spacing improvements --- */
+.taxpayer-form {
+  margin-top: 8px;
+}
+.taxpayer-form .form-grid {
+  margin-bottom: 18px;
+}
+.taxpayer-form .form-grid.two {
+  gap: 22px 28px;
+}
+.taxpayer-form .name-grid {
+  gap: 22px 24px;
+}
+.taxpayer-form .short-row {
+  gap: 18px 24px;
+  margin-bottom: 6px;
+}
+.taxpayer-form .address-grid {
+  gap: 22px 28px;
+  margin-top: 6px;
+}
+.taxpayer-form .field {
+  margin-bottom: 10px;
+}
+.taxpayer-form .field-wrap {
+  padding-top: 6px;
+}
+.taxpayer-form label {
+  padding: 10px 14px 0 14px !important;
+}
+.taxpayer-form input,
+.taxpayer-form select {
+  height: 72px;
+  padding: 34px 16px 10px 16px;
+}
+.taxpayer-form .helper {
+  margin-top: 6px;
+  margin-left: 16px;
+}
+
+@media (max-width: 900px) {
+      .two-col-pay,
+      .three-col-pay,
+      .city-state-row {
+        grid-template-columns: 1fr;
+      }
+      .small-state,
+      .zip-only {
+        max-width: none !important;
+      }
+      .cvc-help {
+        right: 8px;
+        top: 12px;
+        transform: none;
+      }
+    }
+
+
+    .review-content,
+    .receipt-content {
+      max-width: 760px;
+    }
+    .review-panel,
+    .accepted-panel {
+      max-width: 760px;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .spinner-wrap {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      margin-bottom: 24px;
+    }
+    .spinner-ring {
+      width: 120px;
+      height: 120px;
+      border: 8px solid #d9d9d9;
+      border-top-color: #23237c;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    .spinner-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-weight: 700;
+      color: #23237c;
+      letter-spacing: 1px;
+    }
+    .review-title {
+      font-size: 30px;
+      font-weight: 700;
+      color: #111;
+      margin: 0 0 12px;
+    }
+    .review-message,
+    .review-submessage,
+    .receipt-line {
+      font-size: 18px;
+      line-height: 1.45;
+      color: #222;
+      margin: 0 0 10px;
+    }
+    .review-submessage {
+      color: #666;
+      font-size: 16px;
+    }
+    .accept-check {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: #1fa55b;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .review-buttons {
+      justify-content: center;
+      margin-top: 20px;
+    }
+    .receipt-panel {
+      max-width: 760px;
+      min-height: 320px;
+      background: #fff;
+      border: 1px solid #d8d8d8;
+      border-radius: 10px;
+      margin-top: 10px;
+      padding: 34px 34px 28px;
+    }
+    .receipt-title {
+      margin: 0 0 16px;
+    }
+    .receipt-panel .accept-check {
+      display: flex;
+      margin: 0 auto 24px;
+    }
+    #confirmationNumber {
+      color: #23237c;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255,255,255,0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      backdrop-filter: blur(2px);
+    }
+    .loading-card {
+      background: #fff;
+      border: 1px solid #d7d7d7;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+      padding: 28px 30px;
+      width: min(92vw, 380px);
+      text-align: center;
+    }
+    .loading-spinner {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 14px;
+      border: 5px solid #d8d8d8;
+      border-top-color: #23237c;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+    .loading-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #111;
+    }
+    .loading-text {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.4;
+    }
+    .field-error {
+      color: #b42318;
+      font-size: 11px;
+      margin-top: 6px;
+      margin-left: 16px;
+      line-height: 1.25;
+    }
+    .input-error {
+      box-shadow: 0 0 0 1px #b42318 inset !important;
+      background: #fff8f7 !important;
+    }
+
+    
+    .receipt-spinner {
+      margin: 10px auto 20px;
+      width: 90px;
+      height: 90px;
+    }
+    .receipt-spinner .spinner-ring {
+      width: 90px;
+      height: 90px;
+      border-width: 6px;
+    }
+    .receipt-spinner .spinner-center {
+      font-size: 22px;
+    }
+
+    
+    .receipt-buttons {
+      justify-content: flex-start;
+      margin-top: 22px;
+      margin-bottom: 0;
+      max-width: none;
+    }
+    .receipt-panel {
+      position: relative;
+    }
+    .receipt-spinner.done .spinner-ring {
+      animation: none;
+      border-top-color: #1fa55b;
+    }
+    #receiptDetails {
+      animation: fadeInReceipt 0.35s ease;
+    }
+    @keyframes fadeInReceipt {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 900px) {
+      .form-grid.two,
+      .name-grid,
+      .short-row,
+      .address-grid {
+        grid-template-columns: 1fr;
+      }
+      .state-select-box,
+      .zip-box,
+      .email-box {
+        max-width: none;
+      }
+      .email-box {
+        grid-column: auto;
+      }
+    }
+
+
+    @media (max-width: 900px) {
+      .two-col,
+      .short-mix {
+        grid-template-columns: 1fr;
+      }
+      .apartment-row {
+        margin-left: 0;
+        margin-top: 0;
+        max-width: none;
+      }
+      .date-field,
+      .phone-field,
+      .state-field,
+      .zip-field {
+        width: auto;
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .content {
+        margin-left: 0;
+      }
+      .hero h1 {
+        font-size: 38px;
+      }
+      .step-text {
+        min-width: 90px;
+      }
+      .step-text strong {
+        font-size: 16px;
+      }
+      .step-text em {
+        font-size: 14px;
+      }
+      .footer-links {
+        gap: 24px;
+        font-size: 18px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .topbar-inner {
+        height: auto;
+        padding-top: 12px;
+        padding-bottom: 12px;
+        gap: 12px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .brand-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .contact-wrap {
+        align-items: flex-start;
+      }
+      .hero h1 {
+        font-size: 32px;
+      }
+      .warning-box {
+        min-height: auto;
+      }
+      .warning-text {
+        font-size: 14px;
+        padding-top: 18px;
+      }
+      .field {
+        margin-bottom: 24px;
+      }
+      .field label,
+      .security-note,
+      .lead p,
+      .required,
+      .section-title {
+        font-size: 14px;
+      }
+      .footer-links {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-box">H&amp;R<br>BLOCK</div>
+          <img class="irs-mark" src="data:image/png;base64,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" alt="IRS logo mark" />
+          <div class="irs">IRS</div>
+        </div>
+        <nav class="nav-links">
+          <a href="#">Make a Payment</a>
+          <a href="#">Taxpayer Tools</a>
+        </nav>
+      </div>
+      <div class="contact-wrap">
+        <a href="#contactPage" class="contact-btn">Contact Us</a>
+        
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Make a Payment</h1>
+    </div>
+  </section>
+
+  
+  <main class="main">
+    <div id="step1Page">
+      <div class="steps">
+        <div class="step-wrap">
+          <div class="step active">
+            <div class="step-circle">1</div>
+            <div class="step-text"><strong>Tax Form</strong><em>In Process</em></div>
+          </div>
+          <div class="step-line"></div>
+        </div>
+
+        <div class="step-wrap">
+          <div class="step">
+            <div class="step-circle">2</div>
+            <div class="step-text"><strong>Taxpayer</strong><em>Pending</em></div>
+          </div>
+          <div class="step-line"></div>
+        </div>
+
+        <div class="step-wrap">
+          <div class="step">
+            <div class="step-circle">3</div>
+            <div class="step-text"><strong>Payment</strong><em>Pending</em></div>
+          </div>
+          <div class="step-line"></div>
+        </div>
+
+        <div class="step-wrap">
+          <div class="step">
+            <div class="step-circle">4</div>
+            <div class="step-text"><strong>Review</strong><em>Pending</em></div>
+          </div>
+          <div class="step-line"></div>
+        </div>
+
+        <div class="step-wrap">
+          <div class="step">
+            <div class="step-circle">5</div>
+            <div class="step-text"><strong>Receipt</strong><em>Pending</em></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <section>
+          <h2 class="section-title">Please Select Your Tax Form Information</h2>
+
+          <div class="lead">
+            <p>The convenience fee for this service is 2.49% (minimum of $2.59) of the tax payment amount for credit cards and debit cards.</p>
+            <p>As an added benefit, the convenience fee is tax deductible on business tax payments and on qualified personal tax payments - just one more advantage to managing your tax payments electronically!</p>
+            <p class="bold-note">Note: It is recommended to use only one browser window or tab to make your tax payment.</p>
+          </div>
+
+          <div class="warning-box">
+            <div class="warning-icon">!</div>
+            <div class="warning-text">
+              If you are making a 1040 Balance Due or Form 4868 Automatic Extension payment, you may pay on time electronically until midnight on the return due date. Payments initiated at or before midnight will be credited timely.
+            </div>
+          </div>
+
+          <div style="height:16px;"></div>
+          <div class="required">* Required Fields</div>
+
+<div style="height:20px;"></div>
+
+          <form id="paymentForm">
+            <div class="field">
+              <div class="field-wrap">
+                <label for="taxCategory">Tax Category: *</label>
+                <select id="taxCategory" name="taxCategory">
+                  <option>Personal</option>
+                  <option>Business</option>
+                </select>
+                <span class="arrow">▼</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-wrap">
+                <label for="taxForm">Tax Form: *</label>
+                <select id="taxForm" name="taxForm">
+                  <option value=""></option>
+                  <option>1040</option>
+                  <option>4868</option>
+                </select>
+                <span class="arrow">▼</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-wrap">
+                <label for="taxFormOption">Tax Form Option: *</label>
+                <select id="taxFormOption" name="taxFormOption">
+                  <option value=""></option>
+                  <option>Balance Due</option>
+                  <option>Estimated Tax</option>
+                  <option>Extension Payment</option>
+                </select>
+                <span class="arrow">▼</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-wrap input-with-dollar">
+                <label for="paymentAmount">Payment Amount: *</label>
+                <span>$</span>
+                <input id="paymentAmount" name="paymentAmount" type="text" />
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-wrap">
+                <label for="filingLocation">Filing Location: *</label>
+                <select id="filingLocation" name="filingLocation">
+                  <option>Within the US</option>
+                  <option>Outside the US</option>
+                </select>
+                <span class="arrow">▼</span>
+              </div>
+            </div>
+
+            <div class="security-note">
+              TO PROTECT YOUR SENSITIVE DATA, PLEASE BE SURE TO CLOSE THE BROWSER WHEN YOU ARE FINISHED.
+            </div>
+
+            <div class="button-row">
+              <button type="button" class="cancel-btn" id="cancelBtn">Cancel</button>
+              <button type="submit" class="next-btn">Next</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    
+    <div id="step2Page" style="display:none;">
+      <div class="steps">
+        <div class="step-wrap">
+          <div class="step completed">
+            <div class="step-circle">✓</div>
+            <div class="step-text"><strong>Tax Form</strong><em>Completed</em></div>
+          </div>
+          <div class="step-line"></div>
+        </div>
+
+        <div class="step-wrap">
+          <div class="step active">
+            <div class="step-circle">2</div>
+            <div class="step-text"><strong>Taxpayer</strong><em>In Process</em></div>
+          </div>
+          <div class="step-line"></div>
+        </div>
+
+        <div class="step-wrap">
+          <div class="step">
+            <div class="step-circle">3</div>
+            <div class="step-text"><strong>Payment</strong><em>Pending</em></div>
+          </div>
+          <div class="step-line"></div>
+        </div>
+
+        <div class="step-wrap">
+          <div class="step">
+            <div class="step-circle">4</div>
+            <div class="step-text"><strong>Review</strong><em>Pending</em></div>
+          </div>
+          <div class="step-line"></div>
+        </div>
+
+        <div class="step-wrap">
+          <div class="step">
+            <div class="step-circle">5</div>
+            <div class="step-text"><strong>Receipt</strong><em>Pending</em></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content taxpayer-content">
+        <section>
+          <h2 class="section-title">Please Enter Your Taxpayer Information</h2>
+
+          <div class="lead taxpayer-copy">
+            <p>
+              The IRS will validate the following information for the primary taxpayer: social security number/ITIN,
+              first and last name, date of birth and zip code. Please enter the information as shown on IRS records.
+            </p>
+          </div>
+
+          <div class="warning-box compact-warning">
+            <div class="warning-icon">!</div>
+            <div class="warning-text">
+              If you are making a 1040 Balance Due or Form 4868 Automatic Extension payment, you may pay on time electronically until midnight on the return due date. Payments initiated at or before midnight will be credited timely.
+            </div>
+          </div>
+
+          <div style="height:16px;"></div>
+          <div class="required">* Required Fields</div>
+
+<div style="height:20px;"></div>
+
+          <form id="taxpayerForm" class="taxpayer-form">
+            <div class="form-grid two">
+              <div class="field narrow">
+                <div class="field-wrap">
+                  <label for="primaryTin">Primary Social Security Number or ITIN: *</label>
+                  <input id="primaryTin" type="text" />
+                </div>
+                <div class="helper">Enter 9 numeric digits, no dashes.</div>
+              </div>
+
+              <div class="field narrow">
+                <div class="field-wrap">
+                  <label for="confirmPrimaryTin">Confirm Primary Social Security Number or ITIN: *</label>
+                  <input id="confirmPrimaryTin" type="text" />
+                </div>
+              </div>
+
+              <div class="field narrow">
+                <div class="field-wrap">
+                  <label for="spouseTin">Spouse's Social Security Number or ITIN:</label>
+                  <input id="spouseTin" type="text" />
+                </div>
+                <div class="helper">If married filing jointly. Enter 9 numeric digits, no dashes.</div>
+              </div>
+
+              <div class="field narrow">
+                <div class="field-wrap">
+                  <label for="confirmSpouseTin">Confirm Spouse's Social Security number or ITIN:</label>
+                  <input id="confirmSpouseTin" type="text" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid name-grid">
+              <div class="field">
+                <div class="field-wrap">
+                  <label for="primaryFirstName">Primary First Name: *</label>
+                  <input id="primaryFirstName" type="text" />
+                </div>
+                <div class="helper">Name on file with the IRS.</div>
+              </div>
+
+              <div class="field small-box">
+                <div class="field-wrap">
+                  <label for="primaryMiddleInitial">Primary Middle Initial:</label>
+                  <input id="primaryMiddleInitial" type="text" maxlength="1" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid name-grid">
+              <div class="field">
+                <div class="field-wrap">
+                  <label for="primaryLastName">Primary Last Name: *</label>
+                  <input id="primaryLastName" type="text" />
+                </div>
+                <div class="helper">Name on file with the IRS.</div>
+              </div>
+
+              <div class="field small-box">
+                <div class="field-wrap">
+                  <label for="primarySuffix">Primary Suffix:</label>
+                  <input id="primarySuffix" type="text" />
+                </div>
+                <div class="helper">Jr., Sr., etc.</div>
+              </div>
+            </div>
+
+            <div class="form-grid short-row">
+              <div class="field compact-field">
+                <div class="field-wrap">
+                  <label for="dob">Date of Birth: *</label>
+                  <input id="dob" type="date" />
+                  <span class="calendar-icon">📅</span>
+                </div>
+              </div>
+
+              <div class="field compact-field">
+                <div class="field-wrap">
+                  <label for="dayPhone">Daytime Phone Number: *</label>
+                  <input id="dayPhone" type="text" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid address-grid">
+              <div class="field">
+                <div class="field-wrap">
+                  <label for="streetAddress">Street Address: *</label>
+                  <input id="streetAddress" type="text" />
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-wrap">
+                  <label for="aptSuite">Apartment #/Suite:</label>
+                  <input id="aptSuite" type="text" />
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-wrap">
+                  <label for="city">City: *</label>
+                  <input id="city" type="text" />
+                </div>
+              </div>
+
+              <div class="field state-select-box">
+                <div class="field-wrap">
+                  <label for="state">State/Territory: *</label>
+                  <select id="state">
+                    <option value=""></option>
+                    <option>AL</option><option>AK</option><option>AZ</option><option>AR</option>
+                    <option>CA</option><option>CO</option><option>CT</option><option>DE</option>
+                    <option>FL</option><option>GA</option><option>HI</option><option>ID</option>
+                    <option>IL</option><option>IN</option><option>IA</option><option>KS</option>
+                    <option>KY</option><option>LA</option><option>ME</option><option>MD</option>
+                    <option>MA</option><option>MI</option><option>MN</option><option>MS</option>
+                    <option>MO</option><option>MT</option><option>NE</option><option>NV</option>
+                    <option>NH</option><option>NJ</option><option>NM</option><option>NY</option>
+                    <option>NC</option><option>ND</option><option>OH</option><option>OK</option>
+                    <option>OR</option><option>PA</option><option>RI</option><option>SC</option>
+                    <option>SD</option><option>TN</option><option>TX</option><option>UT</option>
+                    <option>VT</option><option>VA</option><option>WA</option><option>WV</option>
+                    <option>WI</option><option>WY</option>
+                  </select>
+                  <span class="arrow">▼</span>
+                </div>
+              </div>
+
+              <div class="field zip-box">
+                <div class="field-wrap">
+                  <label for="zipCode">Zip Code: *</label>
+                  <input id="zipCode" type="text" />
+                </div>
+              </div>
+
+              <div class="field email-box">
+                <div class="field-wrap">
+                  <label for="email">Email Address:</label>
+                  <input id="email" type="email" />
+                </div>
+              </div>
+            </div>
+
+            <div class="button-row taxpayer-buttons">
+              <button type="button" class="cancel-btn" id="backBtn">Cancel</button>
+              <button type="submit" class="next-btn">Next</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+
+  
+    <div id="step3Page" style="display:none;">
+      <div class="steps">
+        <div class="step-wrap">
+          <div class="step completed">
+            <div class="step-circle">✓</div>
+            <div class="step-text"><strong>Tax Form</strong><em>Completed</em></div>
+          </div>
+          <div class="step-line"></div>
+        </div>
+
+        <div class="step-wrap">
+          <div class="step completed">
+            <div class="step-circle">✓</div>
+            <div class="step-text"><strong>Taxpayer</strong><em>Completed</em></div>
+          </div>
+          <div class="step-line"></div>
+        </div>
+
+        <div class="step-wrap">
+          <div class="step active">
+            <div class="step-circle">3</div>
+            <div class="step-text"><strong>Payment</strong><em>In Process</em></div>
+          </div>
+          <div class="step-line"></div>
+        </div>
+
+        <div class="step-wrap">
+          <div class="step">
+            <div class="step-circle">4</div>
+            <div class="step-text"><strong>Review</strong><em>Pending</em></div>
+          </div>
+          <div class="step-line"></div>
+        </div>
+
+        <div class="step-wrap">
+          <div class="step">
+            <div class="step-circle">5</div>
+            <div class="step-text"><strong>Receipt</strong><em>Pending</em></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content payment-content">
+        <section>
+          <h2 class="section-title">Select a Payment Type</h2>
+
+          <div class="payment-options">
+            <label class="pay-option"><input type="radio" name="paymentType" checked> <span>💳 Debit/Credit</span></label>
+            <label class="pay-option"><input type="radio" name="paymentType"> <span class="paypal">PayPal</span></label>
+            <label class="pay-option"><input type="radio" name="paymentType"> <span>➤ Click to Pay</span></label>
+            <label class="pay-option"><input type="radio" name="paymentType"> <span>🟩 Pay With Cash</span></label>
+          </div>
+
+          <div class="not-ready-title">Not Ready to Pay?</div>
+          <div class="payment-subcopy">Choose to schedule a future dated payment.</div>
+
+          <label class="later-option"><input type="radio" name="paymentType"> <span>🗓 Pay Later - Schedule a Payment Email Reminder</span></label>
+
+          <div class="lead payment-copy">
+            <p>
+              The cardholder can be different from the individual whose taxes are being paid. Additionally, if you
+              would like to use two different cards to pay your taxes, you must complete two separate transactions
+              and receive two confirmation numbers.
+            </p>
+          </div>
+
+          <div class="required payment-required">* Required Fields</div>
+
+          <form id="paymentDetailsForm" class="payment-form">
+            <div class="payment-grid two-col-pay">
+              <div class="field">
+                <div class="field-wrap">
+                  <label for="cardholderName">Cardholder Name:</label>
+                  <input id="cardholderName" type="text" />
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-wrap">
+                  <label for="cardNumber">Card Number: *</label>
+                  <input id="cardNumber" type="text" />
+                </div>
+              </div>
+            </div>
+
+            <div class="payment-grid three-col-pay">
+              <div class="field">
+                <div class="field-wrap">
+                  <label for="expMonth">Expiration Month: *</label>
+                  <select id="expMonth">
+                    <option value=""></option>
+                    <option>01</option><option>02</option><option>03</option><option>04</option>
+                    <option>05</option><option>06</option><option>07</option><option>08</option>
+                    <option>09</option><option>10</option><option>11</option><option>12</option>
+                  </select>
+                  <span class="arrow">▼</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-wrap">
+                  <label for="expYear">Expiration Year: *</label>
+                  <select id="expYear">
+                    <option value=""></option>
+                    <option>2026</option><option>2027</option><option>2028</option><option>2029</option>
+                    <option>2030</option><option>2031</option><option>2032</option><option>2033</option>
+                  </select>
+                  <span class="arrow">▼</span>
+                </div>
+              </div>
+
+              <div class="field cvc-wrap">
+                <div class="field-wrap">
+                  <label for="cvv">CVV: *</label>
+                  <input id="cvv" type="text" />
+                </div>
+                <span class="cvc-help">?</span>
+              </div>
+            </div>
+
+            <div class="billing-title">Cardholder Billing Address</div>
+
+            <div class="billing-check">
+              <label><input type="checkbox"> Cardholder billing information is different than Taxpayer information.</label>
+            </div>
+
+            <div class="payment-grid two-col-pay">
+              <div class="field">
+                <div class="field-wrap">
+                  <label for="billStreet">Street Address: *</label>
+                  <input id="billStreet" type="text" value="929 Carroll Rd" />
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-wrap">
+                  <label for="billApt">Apartment #/Suite:</label>
+                  <input id="billApt" type="text" />
+                </div>
+              </div>
+            </div>
+
+            <div class="payment-grid city-state-row">
+              <div class="field">
+                <div class="field-wrap">
+                  <label for="billCity">City: *</label>
+                  <input id="billCity" type="text" value="HENDERSON" />
+                </div>
+              </div>
+
+              <div class="field small-state">
+                <div class="field-wrap">
+                  <label for="billState">State/Territory: *</label>
+                  <select id="billState">
+                    <option>North Carolina</option>
+                    <option>South Carolina</option>
+                    <option>Virginia</option>
+                  </select>
+                  <span class="arrow">▼</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field zip-only">
+              <div class="field-wrap">
+                <label for="billZip">Zip Code: *</label>
+                <input id="billZip" type="text" value="27536" />
+              </div>
+            </div>
+
+            <div class="button-row taxpayer-buttons">
+              <button type="button" class="cancel-btn" id="step3BackBtn">Cancel</button>
+              <button type="submit" class="next-btn">Next</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+
+  
+    <div id="step4Page" style="display:none;">
+      <div class="steps">
+        <div class="step-wrap">
+          <div class="step completed">
+            <div class="step-circle">✓</div>
+            <div class="step-text"><strong>Tax Form</strong><em>Completed</em></div>
+          </div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-wrap">
+          <div class="step completed">
+            <div class="step-circle">✓</div>
+            <div class="step-text"><strong>Taxpayer</strong><em>Completed</em></div>
+          </div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-wrap">
+          <div class="step completed">
+            <div class="step-circle">✓</div>
+            <div class="step-text"><strong>Payment</strong><em>Completed</em></div>
+          </div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-wrap">
+          <div class="step active">
+            <div class="step-circle">4</div>
+            <div class="step-text"><strong>Review</strong><em>Pending</em></div>
+          </div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-wrap">
+          <div class="step">
+            <div class="step-circle">5</div>
+            <div class="step-text"><strong>Receipt</strong><em>Pending</em></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content review-content">
+        <section class="review-panel" id="reviewPanel">
+          <div class="spinner-wrap">
+            <div class="spinner-ring"></div>
+            <div class="spinner-center">IRS</div>
+          </div>
+          <h2 class="review-title">Reviewing Your Payment</h2>
+          <p class="review-message">Please wait while we securely review and process your payment information.</p>
+          <p class="review-submessage">Do not refresh or close this browser window.</p>
+        </section>
+
+        <section class="accepted-panel" id="acceptedPanel" style="display:none;">
+          <div class="accept-check">✓</div>
+          <h2 class="review-title">Payment Accepted</h2>
+          <p class="review-message">Your payment has been accepted successfully.</p>
+          <div class="button-row review-buttons">
+            <button type="button" class="next-btn" id="goToReceiptBtn">Next</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div id="step5Page" style="display:none;">
+      <div class="steps">
+        <div class="step-wrap">
+          <div class="step completed">
+            <div class="step-circle">✓</div>
+            <div class="step-text"><strong>Tax Form</strong><em>Completed</em></div>
+          </div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-wrap">
+          <div class="step completed">
+            <div class="step-circle">✓</div>
+            <div class="step-text"><strong>Taxpayer</strong><em>Completed</em></div>
+          </div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-wrap">
+          <div class="step completed">
+            <div class="step-circle">✓</div>
+            <div class="step-text"><strong>Payment</strong><em>Completed</em></div>
+          </div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-wrap">
+          <div class="step completed">
+            <div class="step-circle">✓</div>
+            <div class="step-text"><strong>Review</strong><em>Completed</em></div>
+          </div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-wrap">
+          <div class="step active">
+            <div class="step-circle">5</div>
+            <div class="step-text"><strong>Receipt</strong><em>Completed</em></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content receipt-content">
+        <section class="receipt-panel">
+          <div class="accept-check">✓</div>
+          <div class="spinner-wrap receipt-spinner">
+            <div class="spinner-ring"></div>
+            <div class="spinner-center">IRS</div>
+          </div>
+          <h2 class="section-title receipt-title">Payment Receipt</h2>
+          <div id="receiptDetails" style="display:none; width:100%;">
+            <p class="receipt-line"><strong>Confirmation Number:</strong> <span id="confirmationNumber"></span></p>
+            <p class="receipt-line">Your payment has been accepted and submitted successfully.</p>
+            <p class="receipt-line">You will receive an email confirming the accepted payment.</p>
+            <div class="button-row review-buttons receipt-buttons">
+              <button type="button" class="next-btn" id="downloadPdfBtn">Download PDF Receipt</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+  </main>
+
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="#">Privacy Statement</a>
+        <a href="#">About Us</a>
+        <a href="#">Contact Us</a>
+      </div>
+
+      <div class="payment-icons">
+        <span>AMEX</span>
+        <span>DISC</span>
+        <span>UnionPay</span>
+        <span>JCB</span>
+        <span>Diners</span>
+        <span>MC</span>
+        <span>VISA</span>
+        <span>NYCE</span>
+        <span>pulse</span>
+        <span>STAR</span>
+        <span>accel</span>
+        <span>cirrus</span>
+        <span>maestro</span>
+        <span>VERVE</span>
+      </div>
+
+      <div class="copyright">© 2026 Link2Gov, LLC. All rights reserved.</div>
+    </div>
+  </footer>
+
+  
+  <script>
+    const paymentForm = document.getElementById('paymentForm');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const backBtn = document.getElementById('backBtn');
+    const taxpayerForm = document.getElementById('taxpayerForm');
+    const paymentDetailsForm = document.getElementById('paymentDetailsForm');
+    const step3BackBtn = document.getElementById('step3BackBtn');
+    const step4Page = document.getElementById('step4Page');
+    const step5Page = document.getElementById('step5Page');
+    const goToReceiptBtn = document.getElementById('goToReceiptBtn');
+    const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+    const step1Page = document.getElementById('step1Page');
+    const step2Page = document.getElementById('step2Page');
+    const step3Page = document.getElementById('step3Page');
+
+    const appState = {
+      taxForm: {},
+      taxpayer: {},
+      payment: {},
+      confirmationNumber: ''
+    };
+
+    function delay(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    function digitsOnly(value) {
+      return String(value || '').replace(/\D/g, '');
+    }
+
+    function isValidEmail(value) {
+      if (!value) return true;
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    }
+
+    function luhnCheck(cardNumber) {
+      const digits = digitsOnly(cardNumber);
+      let sum = 0;
+      let shouldDouble = false;
+      for (let i = digits.length - 1; i >= 0; i--) {
+        let digit = parseInt(digits.charAt(i), 10);
+        if (shouldDouble) {
+          digit *= 2;
+          if (digit > 9) digit -= 9;
+        }
+        sum += digit;
+        shouldDouble = !shouldDouble;
+      }
+      return digits.length >= 13 && digits.length <= 19 && sum % 10 === 0;
+    }
+
+    function generateConfirmationNumber() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const part = (len) => Array.from({length: len}, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+      const number = `${part(4)}-${part(4)}-${part(4)}`;
+      appState.confirmationNumber = number;
+      return number;
+    }
+
+    function loadingEls() {
+      return {
+        overlay: document.getElementById('loadingOverlay'),
+        title: document.getElementById('loadingTitle'),
+        text: document.getElementById('loadingText')
+      };
+    }
+
+    function showLoading(title, text) {
+      const { overlay, title: titleEl, text: textEl } = loadingEls();
+      titleEl.textContent = title;
+      textEl.textContent = text;
+      overlay.style.display = 'flex';
+    }
+
+    function hideLoading() {
+      loadingEls().overlay.style.display = 'none';
+    }
+
+    function clearFieldErrors(form) {
+      form.querySelectorAll('.field-error').forEach(el => el.remove());
+      form.querySelectorAll('.input-error').forEach(el => el.classList.remove('input-error'));
+    }
+
+    function addFieldError(input, message) {
+      input.classList.add('input-error');
+      const field = input.closest('.field') || input.parentElement;
+      const existing = field.querySelector('.field-error');
+      if (existing) existing.remove();
+      const err = document.createElement('div');
+      err.className = 'field-error';
+      err.textContent = message;
+      field.appendChild(err);
+    }
+
+    function hideAllSteps() {
+      step1Page.style.display = 'none';
+      step2Page.style.display = 'none';
+      step3Page.style.display = 'none';
+      step4Page.style.display = 'none';
+      step5Page.style.display = 'none';
+    }
+
+    function showStep1() {
+      hideAllSteps();
+      step1Page.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showStep2() {
+      hideAllSteps();
+      step2Page.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showStep3() {
+      hideAllSteps();
+      step3Page.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showStep4() {
+      hideAllSteps();
+      step4Page.style.display = 'block';
+      const acceptedPanel = document.getElementById('acceptedPanel');
+      const reviewPanel = document.getElementById('reviewPanel');
+      acceptedPanel.style.display = 'none';
+      reviewPanel.style.display = 'flex';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      setTimeout(() => {
+        reviewPanel.style.display = 'none';
+        acceptedPanel.style.display = 'flex';
+      }, 2500);
+    }
+
+    function typeText(element, text, speed = 70) {
+      element.textContent = '';
+      let index = 0;
+      return new Promise(resolve => {
+        const timer = setInterval(() => {
+          element.textContent += text.charAt(index);
+          index += 1;
+          if (index >= text.length) {
+            clearInterval(timer);
+            resolve();
+          }
+        }, speed);
+      });
+    }
+
+    function escapePdfText(text) {
+      return String(text).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+    }
+
+    function buildSimplePdf(lines) {
+      const content = [
+        'BT',
+        '/F1 18 Tf',
+        '50 780 Td',
+        '(' + escapePdfText(lines[0]) + ') Tj',
+        '/F1 12 Tf'
+      ];
+
+      let currentY = 748;
+      for (const line of lines.slice(1)) {
+        content.push(`1 0 0 1 50 ${currentY} Tm`);
+        content.push('(' + escapePdfText(line) + ') Tj');
+        currentY -= 24;
+      }
+      content.push('ET');
+
+      const stream = content.join('\n');
+      const objects = [];
+      objects.push('1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj');
+      objects.push('2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj');
+      objects.push('3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj');
+      objects.push(`4 0 obj << /Length ${new TextEncoder().encode(stream).length} >> stream
+${stream}
+endstream endobj`);
+      objects.push('5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj');
+
+      let pdf = '%PDF-1.4\n';
+      const offsets = [0];
+      for (const obj of objects) {
+        offsets.push(pdf.length);
+        pdf += obj + '\n';
+      }
+      const xrefStart = pdf.length;
+      pdf += `xref
+0 ${objects.length + 1}
+0000000000 65535 f 
+`;
+      for (const off of offsets.slice(1)) {
+        pdf += String(off).padStart(10, '0') + ' 00000 n \n';
+      }
+      pdf += `trailer << /Size ${objects.length + 1} /Root 1 0 R >>
+startxref
+${xrefStart}
+%%EOF`;
+      return pdf;
+    }
+
+    function downloadReceiptPdf() {
+      const confirmation = appState.confirmationNumber || generateConfirmationNumber();
+      const lines = [
+        'Payment Receipt',
+        'Confirmation Number: ' + confirmation,
+        'Status: Accepted',
+        'Your payment has been accepted and submitted successfully.',
+        'You will receive an email confirming the accepted payment.'
+      ];
+      const pdfText = buildSimplePdf(lines);
+      const blob = new Blob([pdfText], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `receipt-${confirmation}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    async function showStep5() {
+      hideAllSteps();
+      step5Page.style.display = 'block';
+      const confirmation = appState.confirmationNumber || generateConfirmationNumber();
+      const spinner = document.querySelector('#step5Page .receipt-spinner');
+      const details = document.getElementById('receiptDetails');
+      const confirmationEl = document.getElementById('confirmationNumber');
+
+      details.style.display = 'none';
+      spinner.classList.remove('done');
+      confirmationEl.textContent = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      await delay(2200);
+      spinner.classList.add('done');
+      details.style.display = 'block';
+      await typeText(confirmationEl, confirmation, 65);
+    }
+
+    async function fakeApiRequest(title, text, payload, ms) {
+      showLoading(title, text);
+      await delay(ms);
+      hideLoading();
+      return { ok: true, data: payload };
+    }
+
+    function validateStep1() {
+      clearFieldErrors(paymentForm);
+      const taxForm = document.getElementById('taxForm');
+      const taxFormOption = document.getElementById('taxFormOption');
+      const paymentAmount = document.getElementById('paymentAmount');
+      let valid = true;
+
+      if (!taxForm.value.trim()) {
+        addFieldError(taxForm, 'Select a tax form.');
+        valid = false;
+      }
+      if (!taxFormOption.value.trim()) {
+        addFieldError(taxFormOption, 'Select a tax form option.');
+        valid = false;
+      }
+      const amount = parseFloat(paymentAmount.value.replace(/,/g, ''));
+      if (!paymentAmount.value.trim()) {
+        addFieldError(paymentAmount, 'Enter a payment amount.');
+        valid = false;
+      } else if (Number.isNaN(amount) || amount <= 0) {
+        addFieldError(paymentAmount, 'Enter a valid amount greater than 0.');
+        valid = false;
+      }
+
+      if (!valid) return null;
+
+      return {
+        taxCategory: document.getElementById('taxCategory').value,
+        taxForm: taxForm.value,
+        taxFormOption: taxFormOption.value,
+        paymentAmount: amount.toFixed(2),
+        filingLocation: document.getElementById('filingLocation').value
+      };
+    }
+
+    function validateStep2() {
+      clearFieldErrors(taxpayerForm);
+      let valid = true;
+      const primaryTin = document.getElementById('primaryTin');
+      const confirmPrimaryTin = document.getElementById('confirmPrimaryTin');
+      const spouseTin = document.getElementById('spouseTin');
+      const confirmSpouseTin = document.getElementById('confirmSpouseTin');
+      const primaryFirstName = document.getElementById('primaryFirstName');
+      const primaryLastName = document.getElementById('primaryLastName');
+      const dob = document.getElementById('dob');
+      const dayPhone = document.getElementById('dayPhone');
+      const streetAddress = document.getElementById('streetAddress');
+      const city = document.getElementById('city');
+      const state = document.getElementById('state');
+      const zipCode = document.getElementById('zipCode');
+      const email = document.getElementById('email');
+
+      if (digitsOnly(primaryTin.value).length !== 9) {
+        addFieldError(primaryTin, 'Enter 9 numeric digits.');
+        valid = false;
+      }
+      if (digitsOnly(confirmPrimaryTin.value) !== digitsOnly(primaryTin.value)) {
+        addFieldError(confirmPrimaryTin, 'Primary SSN/ITIN must match.');
+        valid = false;
+      }
+      if (spouseTin.value || confirmSpouseTin.value) {
+        if (digitsOnly(spouseTin.value).length !== 9) {
+          addFieldError(spouseTin, 'Enter 9 numeric digits.');
+          valid = false;
+        }
+        if (digitsOnly(confirmSpouseTin.value) !== digitsOnly(spouseTin.value)) {
+          addFieldError(confirmSpouseTin, 'Spouse SSN/ITIN must match.');
+          valid = false;
+        }
+      }
+      if (!primaryFirstName.value.trim()) {
+        addFieldError(primaryFirstName, 'Enter the primary first name.');
+        valid = false;
+      }
+      if (!primaryLastName.value.trim()) {
+        addFieldError(primaryLastName, 'Enter the primary last name.');
+        valid = false;
+      }
+      if (!dob.value.trim()) {
+        addFieldError(dob, 'Enter a date of birth.');
+        valid = false;
+      }
+      if (digitsOnly(dayPhone.value).length < 10) {
+        addFieldError(dayPhone, 'Enter a valid phone number.');
+        valid = false;
+      }
+      if (!streetAddress.value.trim()) {
+        addFieldError(streetAddress, 'Enter a street address.');
+        valid = false;
+      }
+      if (!city.value.trim()) {
+        addFieldError(city, 'Enter a city.');
+        valid = false;
+      }
+      if (!state.value.trim()) {
+        addFieldError(state, 'Select a state or territory.');
+        valid = false;
+      }
+      if (digitsOnly(zipCode.value).length < 5) {
+        addFieldError(zipCode, 'Enter a valid ZIP code.');
+        valid = false;
+      }
+      if (!isValidEmail(email.value.trim())) {
+        addFieldError(email, 'Enter a valid email address.');
+        valid = false;
+      }
+
+      if (!valid) return null;
+
+      return {
+        primaryTin: digitsOnly(primaryTin.value),
+        primaryFirstName: primaryFirstName.value.trim(),
+        primaryLastName: primaryLastName.value.trim(),
+        dob: dob.value,
+        dayPhone: digitsOnly(dayPhone.value),
+        streetAddress: streetAddress.value.trim(),
+        city: city.value.trim(),
+        state: state.value.trim(),
+        zipCode: digitsOnly(zipCode.value),
+        email: email.value.trim()
+      };
+    }
+
+    function validateStep3() {
+      clearFieldErrors(paymentDetailsForm);
+      let valid = true;
+      const cardholderName = document.getElementById('cardholderName');
+      const cardNumber = document.getElementById('cardNumber');
+      const expMonth = document.getElementById('expMonth');
+      const expYear = document.getElementById('expYear');
+      const cvv = document.getElementById('cvv');
+      const billStreet = document.getElementById('billStreet');
+      const billCity = document.getElementById('billCity');
+      const billState = document.getElementById('billState');
+      const billZip = document.getElementById('billZip');
+
+      if (!cardholderName.value.trim()) {
+        addFieldError(cardholderName, 'Enter the cardholder name.');
+        valid = false;
+      }
+      if (!luhnCheck(cardNumber.value)) {
+        addFieldError(cardNumber, 'Enter a valid card number.');
+        valid = false;
+      }
+      if (!expMonth.value.trim()) {
+        addFieldError(expMonth, 'Select a month.');
+        valid = false;
+      }
+      if (!expYear.value.trim()) {
+        addFieldError(expYear, 'Select a year.');
+        valid = false;
+      }
+      if (digitsOnly(cvv.value).length < 3 || digitsOnly(cvv.value).length > 4) {
+        addFieldError(cvv, 'Enter a valid CVV.');
+        valid = false;
+      }
+      if (!billStreet.value.trim()) {
+        addFieldError(billStreet, 'Enter a billing street address.');
+        valid = false;
+      }
+      if (!billCity.value.trim()) {
+        addFieldError(billCity, 'Enter a billing city.');
+        valid = false;
+      }
+      if (!billState.value.trim()) {
+        addFieldError(billState, 'Select a billing state.');
+        valid = false;
+      }
+      if (digitsOnly(billZip.value).length < 5) {
+        addFieldError(billZip, 'Enter a valid billing ZIP code.');
+        valid = false;
+      }
+
+      if (!valid) return null;
+
+      return {
+        cardholderName: cardholderName.value.trim(),
+        cardLast4: digitsOnly(cardNumber.value).slice(-4),
+        billStreet: billStreet.value.trim(),
+        billCity: billCity.value.trim(),
+        billState: billState.value.trim(),
+        billZip: digitsOnly(billZip.value)
+      };
+    }
+
+    paymentForm.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      const data = validateStep1();
+      if (!data) return;
+      const response = await fakeApiRequest('Validating tax form', 'Checking tax form type, payment option, and amount.', data, 1100);
+      if (response.ok) {
+        appState.taxForm = response.data;
+        showStep2();
+      }
+    });
+
+    cancelBtn.addEventListener('click', function () {
+      paymentForm.reset();
+      clearFieldErrors(paymentForm);
+    });
+
+    backBtn.addEventListener('click', function () {
+      showStep1();
+    });
+
+    step3BackBtn.addEventListener('click', function () {
+      showStep2();
+    });
+
+    goToReceiptBtn.addEventListener('click', function () {
+      showStep5();
+    });
+
+    downloadPdfBtn.addEventListener('click', function () {
+      downloadReceiptPdf();
+    });
+
+    taxpayerForm.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      const data = validateStep2();
+      if (!data) return;
+      const response = await fakeApiRequest('Verifying taxpayer', 'Validating taxpayer identity details and address information.', data, 1400);
+      if (response.ok) {
+        appState.taxpayer = response.data;
+        document.getElementById('billStreet').value = response.data.streetAddress;
+        document.getElementById('billCity').value = response.data.city.toUpperCase();
+        document.getElementById('billZip').value = response.data.zipCode;
+        showStep3();
+      }
+    });
+
+    paymentDetailsForm.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      const data = validateStep3();
+      if (!data) return;
+      const response = await fakeApiRequest('Authorizing payment', 'Tokenizing card details and authorizing the transaction securely.', data, 1700);
+      if (response.ok) {
+        appState.payment = response.data;
+        generateConfirmationNumber();
+        showStep4();
+      }
+    });
+
+    ['primaryTin','confirmPrimaryTin','spouseTin','confirmSpouseTin','dayPhone','zipCode','billZip','cvv','cardNumber'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        if (id === 'cardNumber') {
+          el.value = digitsOnly(el.value).slice(0, 19).replace(/(.{4})/g, '$1 ').trim();
+        } else if (id === 'dayPhone') {
+          const d = digitsOnly(el.value).slice(0, 10);
+          if (d.length <= 3) el.value = d;
+          else if (d.length <= 6) el.value = `(${d.slice(0,3)}) ${d.slice(3)}`;
+          else el.value = `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`;
+        } else if (id === 'zipCode' || id === 'billZip') {
+          el.value = digitsOnly(el.value).slice(0, 10);
+        } else if (id === 'cvv') {
+          el.value = digitsOnly(el.value).slice(0, 4);
+        } else {
+          el.value = digitsOnly(el.value).slice(0, 9);
+        }
+      });
+    });
+  </script>
+
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-card">
+      <div class="loading-spinner"></div>
+      <div class="loading-title" id="loadingTitle">Processing</div>
+      <div class="loading-text" id="loadingText">Please wait while we process your information.</div>
+    </div>
+  </div>
+
+
+<div id="contactPage" style="display:none; padding:40px;">
+  <div style="background:#2c2c7c;color:white;padding:20px;font-size:24px;font-weight:600;">
+    Contact Us
+  </div>
+  <div style="max-width:600px;margin:30px auto;font-size:14px;line-height:1.6;">
+    <p>Although this website was designed to be as friendly and stable as possible, we realize that occasionally problems will still occur.</p>
+    <p>Should you experience a problem or have a question that is not answered on the website or FAQs pages, please contact us via the webform below or phone.</p>
+
+    <input placeholder="First Name" style="width:100%;margin:10px 0;padding:10px;">
+    <input placeholder="Last Name" style="width:100%;margin:10px 0;padding:10px;">
+    <input placeholder="Daytime Phone Number" style="width:100%;margin:10px 0;padding:10px;">
+    <input placeholder="Email Address" style="width:100%;margin:10px 0;padding:10px;">
+    <input placeholder="Subject" style="width:100%;margin:10px 0;padding:10px;">
+    <textarea placeholder="Comments" style="width:100%;margin:10px 0;padding:10px;height:120px;"></textarea>
+
+    <button style="padding:10px 20px;background:#ccc;border:none;">Submit</button>
+
+    <hr style="margin:30px 0;">
+
+    <p><strong>Internal Revenue Service Support</strong><br>
+    Personal Taxes: 1-800-829-1040<br>
+    Business Taxes: 1-800-829-4933</p>
+
+    <p><strong>H&R Block Support</strong><br>
+    1-888-482-9288</p>
+
+    <p><strong>Pay1040 Customer Support</strong><br>
+    1-866-321-3795</p>
+  </div>
+</div>
+
+
+<script>
+document.querySelectorAll('.contact-btn').forEach(btn=>{
+  btn.addEventListener('click', function(e){
+    e.preventDefault();
+    document.body.querySelectorAll('[id$="Page"]').forEach(p=>p.style.display='none');
+    document.getElementById('contactPage').style.display='block';
+    window.scrollTo(0,0);
+  });
+});
+</script>
+
+<script>
+// --- Contact navigation with history ---
+(function(){
+  const contactButtons = document.querySelectorAll('.contact-btn');
+  const pages = () => document.querySelectorAll('[id$="Page"]');
+  const showMain = () => {
+    pages().forEach(p => p.style.display='none');
+    const s1 = document.getElementById('step1Page');
+    if (s1) s1.style.display='block';
+    window.scrollTo(0,0);
+  };
+  const showContact = () => {
+    pages().forEach(p => p.style.display='none');
+    const cp = document.getElementById('contactPage');
+    if (cp) cp.style.display='block';
+    window.scrollTo(0,0);
+  };
+
+  contactButtons.forEach(btn=>{
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      history.pushState({page:'contact'}, '', '#contact');
+      showContact();
+    });
+  });
+
+  window.addEventListener('popstate', function(event){
+    if (!event.state || event.state.page !== 'contact') {
+      showMain();
+    } else {
+      showContact();
+    }
+  });
+
+  window.addEventListener('load', function(){
+    if (location.hash === '#contact') {
+      history.replaceState({page:'contact'}, '', '#contact');
+      showContact();
+    }
+  });
+})();
+</script>
+</body>
+
+</html>
